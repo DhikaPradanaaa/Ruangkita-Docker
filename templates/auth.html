@@ -1,0 +1,43 @@
+{% extends 'base.html' %}
+{% block title %}{{ 'Buat akun' if registering else 'Masuk' }} · RuangKita{% endblock %}
+{% block content %}
+<main class="auth-layout">
+  <section class="story-panel" aria-label="Tentang RuangKita">
+    <a class="brand" href="{{ url_for('index') }}"><span class="brand-mark" aria-hidden="true">r<span>k</span></span> RuangKita<span class="brand-period">.</span></a>
+    <div class="story-content">
+      <span class="eyebrow">RUANG KECIL, LANGKAH BARU</span>
+      <h1>Semua berawal<br>dari <span>satu akun.</span></h1>
+      <p>Tempat sederhana untuk memulai.<br>Buat akunmu, masuk, dan temukan ruangmu.</p>
+      <div class="entry-art" aria-hidden="true">
+        <div class="orbit orbit-one"></div><div class="orbit orbit-two"></div>
+        <div class="entry-card"><span class="entry-icon">rk.</span><span class="entry-line"></span><span class="entry-line short"></span><span class="entry-check">✓</span></div>
+        <span class="art-caption">Ruangmu sudah menunggu.</span>
+      </div>
+    </div>
+    <div class="story-footer"><span>Dibuat untuk terhubung.</span><span>RuangKita / {{ version }}</span></div>
+  </section>
+  <section class="form-panel" aria-labelledby="form-title">
+    <div class="form-top"><span>{{ 'Sudah punya akun?' if registering else 'Baru di sini?' }}</span> <a href="{{ url_for('login' if registering else 'register') }}">{{ 'Masuk' if registering else 'Buat akun' }}</a></div>
+    <div class="form-wrap">
+      <div class="section-tag">{{ 'MULAI DARI SINI' if registering else 'SENANG BERTEMU LAGI' }}</div>
+      <h2 id="form-title">{{ 'Kenalan dulu, yuk.' if registering else 'Selamat datang kembali.' }}</h2>
+      <p class="form-intro">{{ 'Isi data di bawah untuk membuat ruangmu sendiri.' if registering else 'Masuk ke akunmu dan lanjutkan langkahmu.' }}</p>
+      {% for message in get_flashed_messages() %}<div class="notice success" role="status">{{ message }}</div>{% endfor %}
+      {% if error %}<div class="notice error" role="alert">{{ error }}</div>{% endif %}
+      <form method="post" class="auth-form">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        {% if registering %}
+        <div class="field"><label for="name">Nama lengkap</label><input id="name" name="name" autocomplete="name" placeholder="Nama panggilan juga boleh" minlength="2" maxlength="60" value="{{ request.form.get('name', '') }}" required></div>
+        {% endif %}
+        <div class="field"><label for="email">Alamat email</label><input id="email" name="email" type="email" autocomplete="email" placeholder="nama@contoh.com" maxlength="254" value="{{ request.form.get('email', '') }}" required></div>
+        <div class="field"><label for="password">Kata sandi</label><div class="password-field"><input id="password" name="password" type="password" autocomplete="{{ 'new-password' if registering else 'current-password' }}" placeholder="{{ 'Minimal 8 karakter' if registering else 'Masukkan kata sandimu' }}" {% if registering %}minlength="8"{% endif %} maxlength="128" required><button class="password-toggle" type="button" aria-controls="password" aria-pressed="false">Lihat</button></div></div>
+        {% if registering %}<div class="field"><label for="confirm_password">Ulangi kata sandi</label><input id="confirm_password" name="confirm_password" type="password" autocomplete="new-password" placeholder="Ketik kata sandi sekali lagi" minlength="8" maxlength="128" required></div>{% endif %}
+        <button class="button primary" type="submit">{{ 'Buat akun' if registering else 'Masuk ke RuangKita' }}</button>
+      </form>
+      <div class="form-divider"></div>
+      <p class="form-note"><span aria-hidden="true">◇</span> {{ 'Gunakan kata sandi khusus untuk akun ini.' if registering else 'Akunmu, ruangmu. Hanya kamu yang bisa masuk.' }}</p>
+    </div>
+    <footer class="form-footer">Sederhana untuk dimulai. Nyaman untuk kembali.</footer>
+  </section>
+</main>
+{% endblock %}

@@ -1,0 +1,10 @@
+.git
+.github
+.venv
+data
+__pycache__
+*.pyc
+.env
+*.md
+*.zip
+*.tar

@@ -1,0 +1,12 @@
+services:
+  web:
+    build: .
+    image: ruangkita-belajar:1.0.0
+    ports:
+      - "127.0.0.1:8082:8000"
+    volumes:
+      - akun-data:/data
+    restart: unless-stopped
+
+volumes:
+  akun-data:

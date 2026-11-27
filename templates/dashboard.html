@@ -1,0 +1,19 @@
+{% extends 'base.html' %}
+{% block title %}Beranda · RuangKita{% endblock %}
+{% block content %}
+<div class="dashboard-shell">
+  <header class="dashboard-header">
+    <a class="brand" href="{{ url_for('dashboard') }}"><span class="brand-mark" aria-hidden="true">r<span>k</span></span> RuangKita<span class="brand-period">.</span></a>
+    <div class="header-actions"><span class="member-label">Ruang anggota</span><form action="{{ url_for('logout') }}" method="post"><input type="hidden" name="csrf_token" value="{{ csrf_token }}"><button class="button secondary" type="submit">Keluar</button></form></div>
+  </header>
+  <main class="dashboard-main">
+    <div class="section-tag">BERANDA / RUANG PRIBADI</div>
+    <section class="welcome-panel"><div><span class="welcome-tag">SENANG KAMU DI SINI</span><h1>Halo, {{ user['name'] }}<span class="brand-period">.</span></h1><p>Kamu sudah masuk. Selamat datang di ruangmu sendiri.</p></div><div class="welcome-art" aria-hidden="true"><span>rk.</span><i>✓</i></div></section>
+    <div class="dashboard-grid">
+      <section class="profile-card" aria-labelledby="profile-title"><div class="card-heading"><h2 id="profile-title">Profil akun</h2><span class="pill">Aktif</span></div><div class="profile-identity"><span class="avatar" aria-hidden="true">{{ user['name'][0]|upper }}</span><div><h3>{{ user['name'] }}</h3><p>Anggota RuangKita</p></div></div><dl><div><dt>Alamat email</dt><dd>{{ user['email'] }}</dd></div><div><dt>Bergabung sejak</dt><dd>{{ user['created_at'] }}</dd></div></dl></section>
+      <section class="journey-card" aria-labelledby="journey-title"><span class="section-tag">LANGKAH PERTAMAMU</span><h2 id="journey-title">Sudah sampai<br>di ruang yang tepat.</h2><p>Akunmu telah dibuat dan kamu berhasil masuk. Kamu bisa keluar kapan saja, lalu kembali dengan akun yang sama.</p><div class="journey-complete"><span aria-hidden="true">✓</span> Akun siap digunakan</div></section>
+    </div>
+  </main>
+  <footer class="dashboard-footer"><span>RuangKita · Dibuat untuk terhubung.</span><span>Versi {{ version }}</span></footer>
+</div>
+{% endblock %}
